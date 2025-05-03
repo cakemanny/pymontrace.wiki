@@ -74,3 +74,29 @@ $(BUILD_DIR)/$(SO): $(wildcard c_src/*.c)
 
 -include Makefile
 ```
+
+<details>
+<summary>and the amd64 VM</summary>
+
+```makefile
+BUILD_DIR = build/lib.linux-x86_64-cpython-311
+SO = pymontrace/attacher.cpython-311-x86_64-linux-gnu.so
+SRC_DIR = src
+
+.PHONY: all
+all: check $(SRC_DIR)/$(SO)
+	cc -fsyntax-only -Wall -Werror c_src/attacher_linux_64bit.c
+	#pip uninstall --yes pymontrace
+	#python3 setup.py install
+	#pytest -x
+
+$(SRC_DIR)/$(SO): $(BUILD_DIR)/$(SO)
+	cp $< $@
+
+$(BUILD_DIR)/$(SO): $(wildcard c_src/*.c)
+	python3 setup.py build
+
+-include Makefile
+```
+
+</details>
