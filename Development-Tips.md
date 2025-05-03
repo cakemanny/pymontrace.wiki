@@ -19,7 +19,7 @@ Usually inside a debian/ubuntu now the following dependencies are needed
 sudo apt install python3-venv python3-dev gcc make
 ```
 
-On riscv64 `rustc` can also be installed in order to build `uv` for faster package management and venv creation.
+On riscv64 `rustc` and `cargo` can also be installed in order to build `uv` for faster package management and venv creation. But it takes a very long time to build!
 
 ## Speeding up iteration on the C code.
 
